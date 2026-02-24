@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scholarship Navigator</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --c-bg: #f8fafc;
+  --c-white: #ffffff;
+  --c-slate-900: #0f172a;
+  --c-slate-800: #1e293b;
+  --c-slate-700: #334155;
+  --c-slate-600: #475569;
+  --c-slate-500: #64748b;
+  --c-slate-400: #94a3b8;
+  --c-slate-300: #cbd5e1;
+  --c-slate-200: #e2e8f0;
+  --c-slate-100: #f1f5f9;
+  --c-slate-50: #f8fafc;
+  --c-emerald-600: #059669;
+  --c-emerald-400: #34d399;
+  --c-emerald-200: #a7f3d0;
+  --c-emerald-50: #ecfdf5;
+  --c-rose-500: #f43f5e;
+  --c-rose-200: #fecdd3;
+  --c-rose-50: #fff1f2;
+  --c-amber-900: #78350f;
+  --c-amber-200: #fde68a;
+  --c-amber-50: #fffbeb;
+  --shadow-card: 0 4px 20px rgba(15,23,42,0.08);
+  --shadow-sm: 0 1px 4px rgba(15,23,42,0.07);
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body { font-family: var(--font); background: var(--c-bg); color: var(--c-slate-900); }
+
+/* ── Header ── */
+.sn-header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--c-slate-200);
+}
+.sn-header-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 12px 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+@media (min-width: 1024px) {
+  .sn-header-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+.sn-logo { display: flex; align-items: center; gap: 12px; }
+.sn-logo-icon {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: var(--c-slate-900); color: #fff;
+  display: grid; place-items: center; flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.sn-logo-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sn-logo h1 { font-size: 1.1rem; font-weight: 700; line-height: 1.2; }
+.sn-logo p { font-size: 0.75rem; color: var(--c-slate-500); margin-top: 2px; }
+.sn-header-controls { display: flex; flex-direction: column; gap: 8px; }
+@media (min-width: 640px) { .sn-header-controls { flex-direction: row; align-items: center; } }
+
+/* ── Inputs ── */
+.sn-search-wrap { position: relative; width: 100%; max-width: 320px; }
+.sn-search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: var(--c-slate-400); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.sn-input {
+  width: 100%; border: 1px solid var(--c-slate-200); border-radius: 12px;
+  padding: 8px 12px 8px 34px; font-size: 0.875rem; outline: none;
+  background: var(--c-white); color: var(--c-slate-900); transition: border-color .15s;
+  font-family: var(--font);
+}
+.sn-input:focus { border-color: var(--c-slate-400); }
+.sn-input-plain { padding-left: 12px; }
+.sn-select {
+  border: 1px solid var(--c-slate-200); border-radius: 12px;
+  padding: 8px 12px; font-size: 0.875rem; background: var(--c-white);
+  color: var(--c-slate-900); cursor: pointer; outline: none;
+  font-family: var(--font); min-width: 180px;
+}
+
+/* ── Main ── */
+.sn-main { max-width: 1280px; margin: 0 auto; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px; }
+
+/* ── Hero ── */
+.sn-hero-grid { display: grid; gap: 16px; }
+@media (min-width: 1024px) { .sn-hero-grid { grid-template-columns: 2fr 1fr; } }
+.sn-hero-card { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-card); }
+.sn-hero-inner {
+  padding: 24px;
+  background: linear-gradient(135deg, var(--c-slate-900) 0%, var(--c-slate-800) 50%, var(--c-slate-900) 100%);
+  color: #fff;
+}
+.sn-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.sn-hero-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: .12em;
+  color: #cbd5e1; margin-bottom: 8px;
+}
+.sn-hero-label svg { width: 12px; height: 12px; stroke: #cbd5e1; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sn-hero-title { font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+@media (min-width: 768px) { .sn-hero-title { font-size: 1.875rem; } }
+.sn-hero-sub { margin-top: 8px; font-size: 0.875rem; color: #cbd5e1; max-width: 600px; }
+.sn-badge-dark {
+  display: inline-block; border-radius: 999px; padding: 3px 12px;
+  font-size: 0.75rem; font-weight: 500; flex-shrink: 0;
+  background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* ── Profile card ── */
+.sn-profile-card {
+  background: var(--c-white); border-radius: 24px;
+  box-shadow: var(--shadow-card); padding: 20px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.sn-profile-title { font-weight: 600; font-size: 0.9rem; color: var(--c-slate-900); }
+.sn-profile-hint { font-size: 0.75rem; color: var(--c-slate-500); }
+.sn-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sn-toggle-btn {
+  border: 1px solid var(--c-slate-200); border-radius: 8px;
+  padding: 8px; font-size: 0.75rem; cursor: pointer; background: var(--c-white);
+  color: var(--c-slate-700); transition: background .15s, color .15s, border-color .15s;
+  text-align: center; font-family: var(--font);
+}
+.sn-toggle-btn.active { background: var(--c-slate-900); color: #fff; border-color: var(--c-slate-900); }
+.sn-reset-btn {
+  width: 100%; border: 1px solid var(--c-slate-200); border-radius: 12px;
+  padding: 8px 16px; font-size: 0.875rem; background: var(--c-white);
+  color: var(--c-slate-700); cursor: pointer; transition: background .15s;
+  font-family: var(--font);
+}
+.sn-reset-btn:hover { background: var(--c-slate-50); }
+
+/* ── Tabs ── */
+.sn-tabs { display: flex; flex-direction: column; gap: 16px; }
+.sn-tab-list {
+  display: flex; gap: 4px; overflow-x: auto; padding: 4px;
+  background: var(--c-white); border: 1px solid var(--c-slate-200);
+  border-radius: 20px; scrollbar-width: none;
+}
+.sn-tab-list::-webkit-scrollbar { display: none; }
+.sn-tab-btn {
+  flex-shrink: 0; border: none; border-radius: 12px;
+  padding: 7px 14px; font-size: 0.85rem; cursor: pointer;
+  background: transparent; color: var(--c-slate-600);
+  transition: background .15s, color .15s; white-space: nowrap;
+  font-family: var(--font);
+}
+.sn-tab-btn.active { background: var(--c-slate-900); color: #fff; }
+.sn-tab-btn:hover:not(.active) { background: var(--c-slate-100); }
+
+/* ── Sector header ── */
+.sn-sector-header {
+  border-radius: 16px; padding: 16px;
+  border: 1px solid var(--c-slate-200);
+}
+.sn-sector-title { font-size: 1.25rem; font-weight: 700; color: var(--c-slate-900); }
+.sn-sector-sub { font-size: 0.875rem; color: var(--c-slate-600); margin-top: 4px; }
+
+/* ── Uni grid ── */
+.sn-uni-grid { display: grid; gap: 16px; }
+@media (min-width: 1280px) { .sn-uni-grid { grid-template-columns: 1fr 1fr; } }
+
+/* ── Card ── */
+.sn-card {
+  background: var(--c-white); border-radius: 20px;
+  box-shadow: var(--shadow-card); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.sn-card-header { padding: 20px 20px 12px; }
+.sn-card-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.sn-card-title { font-size: 1.05rem; font-weight: 700; color: var(--c-slate-900); line-height: 1.35; }
+.sn-card-header-row svg { width: 20px; height: 20px; stroke: var(--c-slate-400); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; margin-top: 4px; }
+.sn-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sn-badge-sec { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; font-weight: 500; background: var(--c-slate-100); color: var(--c-slate-700); }
+.sn-badge-out { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; font-weight: 500; background: transparent; border: 1px solid var(--c-slate-300); color: var(--c-slate-600); }
+.sn-badge-ghost { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; background: var(--c-slate-100); color: var(--c-slate-700); }
+.sn-card-body { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 16px; }
+.sn-section-title {
+  font-weight: 600; font-size: 0.9rem; color: var(--c-slate-800);
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.sn-section-title svg { width: 16px; height: 16px; stroke: var(--c-slate-800); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sn-list { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.sn-list li { font-size: 0.875rem; color: var(--c-slate-600); }
+
+/* ── Eligibility ── */
+.sn-elig-box {
+  border-radius: 12px; border: 1px solid var(--c-slate-200);
+  padding: 16px; background: rgba(248,250,252,0.7);
+}
+.sn-elig-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sn-elig-label { font-weight: 600; font-size: 0.9rem; color: var(--c-slate-800); }
+.sn-elig-count { font-size: 0.8rem; color: var(--c-slate-500); }
+.sn-progress-track { width: 100%; height: 6px; border-radius: 999px; background: var(--c-slate-200); overflow: hidden; margin-bottom: 8px; }
+.sn-progress-fill { height: 100%; border-radius: 999px; background: var(--c-slate-900); transition: width .4s; }
+.sn-elig-hint { font-size: 0.72rem; color: var(--c-slate-500); margin-bottom: 16px; }
+.sn-req-grid { display: grid; gap: 12px; margin-bottom: 16px; }
+@media (min-width: 768px) { .sn-req-grid { grid-template-columns: 1fr 1fr; } }
+.sn-req-number { display: flex; flex-direction: column; gap: 4px; }
+.sn-req-number label { font-size: 0.8rem; font-weight: 500; color: var(--c-slate-700); }
+.sn-req-note { font-size: 0.7rem; color: var(--c-slate-500); }
+.sn-bool-btn {
+  width: 100%; border-radius: 12px; border: 1px solid var(--c-slate-200);
+  padding: 10px 12px; text-align: left; background: var(--c-white); cursor: pointer;
+  transition: border-color .15s, background .15s;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-family: var(--font);
+}
+.sn-bool-btn.active { border-color: var(--c-emerald-400); background: var(--c-emerald-50); }
+.sn-bool-btn:not(.active):hover { background: var(--c-slate-50); }
+.sn-bool-btn span { font-size: 0.8rem; font-weight: 500; color: var(--c-slate-700); }
+.sn-bool-btn svg { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sn-bool-btn.active svg { stroke: var(--c-emerald-600); }
+.sn-bool-btn:not(.active) svg { stroke: var(--c-slate-400); }
+
+/* ── Result details ── */
+.sn-result-grid { display: grid; gap: 8px; }
+@media (min-width: 640px) { .sn-result-grid { grid-template-columns: 1fr 1fr; } }
+.sn-result-item {
+  border-radius: 8px; border: 1px solid; padding: 8px 10px;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.sn-result-item.ok { border-color: var(--c-emerald-200); background: var(--c-emerald-50); }
+.sn-result-item.fail { border-color: var(--c-rose-200); background: var(--c-rose-50); }
+.sn-result-item svg { width: 16px; height: 16px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; margin-top: 1px; }
+.sn-result-item.ok svg { stroke: var(--c-emerald-600); }
+.sn-result-item.fail svg { stroke: var(--c-rose-500); }
+.sn-result-item span { font-size: 0.75rem; color: var(--c-slate-700); }
+
+/* ── Note box ── */
+.sn-note-box {
+  border-radius: 12px; border: 1px solid var(--c-amber-200);
+  background: var(--c-amber-50); padding: 12px; font-size: 0.875rem; color: var(--c-amber-900);
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+/* ── Upgrade ── */
+.sn-upgrade {
+  border: 1px solid var(--c-slate-200); border-radius: 20px;
+  background: var(--c-white); padding: 16px; box-shadow: var(--shadow-sm);
+}
+.sn-upgrade h3 { font-weight: 600; color: var(--c-slate-900); margin-bottom: 8px; }
+.sn-upgrade ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.sn-upgrade li { font-size: 0.875rem; color: var(--c-slate-600); }
+
+/* ── Empty ── */
+.sn-empty {
+  border: 1px dashed var(--c-slate-300); border-radius: 20px;
+  padding: 48px 32px; text-align: center; color: var(--c-slate-500);
+}
+
+/* ── Tab panel ── */
+.sn-tab-panel { display: none; flex-direction: column; gap: 16px; }
+.sn-tab-panel.active { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="sn-header">
+  <div class="sn-header-inner">
+    <div class="sn-logo">
+      <div class="sn-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <h1>Scholarship Navigator</h1>
+        <p>Hướng dẫn học bổng cho học sinh THPT (5 nhóm ngành)</p>
+      </div>
+    </div>
+    <div class="sn-header-controls">
+      <div class="sn-search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="sn-input" id="searchInput" type="text" placeholder="Tìm trường / ngành..." oninput="onSearch(this.value)" />
+      </div>
+      <select class="sn-select" id="sectorSelect" onchange="switchTab(this.value)">
+        <option value="cntt">💻 Công nghệ thông tin</option>
+        <option value="yte">🩺 Y tế</option>
+        <option value="tt">📣 Truyền thông</option>
+        <option value="tc">💰 Tài chính</option>
+        <option value="sp">📘 Sư phạm</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="sn-main">
+
+  <!-- HERO + PROFILE -->
+  <section class="sn-hero-grid">
+    <div class="sn-hero-card">
+      <div class="sn-hero-inner">
+        <div class="sn-hero-top">
+          <div>
+            <p class="sn-hero-label">
+              <svg viewBox="0 0 24 24"><path d="M12 3l1.09 3.26L16.18 7l-3.09 2.26L14.18 13 12 11.27 9.82 13l1.09-3.74L7.82 7l3.09-.74z"/></svg>
+              dành cho học sinh THPT
+            </p>
+            <h2 class="sn-hero-title">Tra cứu & tự kiểm tra điều kiện học bổng theo từng trường</h2>
+            <p class="sn-hero-sub">Website mẫu để giới thiệu phương thức nộp học bổng, điều kiện tham khảo và công cụ nhập thử hồ sơ cho 5 nhóm ngành: CNTT, Y tế, Truyền thông, Tài chính, Sư phạm.</p>
+          </div>
+          <span class="sn-badge-dark">15 trường</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sn-profile-card">
+      <div class="sn-profile-title">Thông tin hồ sơ học sinh</div>
+      <p class="sn-profile-hint">Nhập 1 lần để hệ thống tự đối chiếu cho tất cả trường.</p>
+      <div class="sn-grid-2">
+        <input class="sn-input sn-input-plain" type="number" id="s_gpa" placeholder="GPA" oninput="updateAll()" />
+        <input class="sn-input sn-input-plain" type="number" id="s_thpt" placeholder="THPT" oninput="updateAll()" />
+        <input class="sn-input sn-input-plain" type="number" id="s_dgnl" placeholder="ĐGNL" oninput="updateAll()" />
+        <input class="sn-input sn-input-plain" type="number" id="s_ielts" placeholder="IELTS" oninput="updateAll()" />
+      </div>
+      <div class="sn-grid-2" id="boolBtns">
+        <button class="sn-toggle-btn" data-key="award" onclick="toggleBool('award',this)">Có giải thưởng</button>
+        <button class="sn-toggle-btn" data-key="english" onclick="toggleBool('english',this)">Tiếng Anh tốt</button>
+        <button class="sn-toggle-btn" data-key="activities" onclick="toggleBool('activities',this)">Ngoại khóa mạnh</button>
+        <button class="sn-toggle-btn" data-key="portfolio" onclick="toggleBool('portfolio',this)">Có portfolio</button>
+        <button class="sn-toggle-btn" data-key="essay" onclick="toggleBool('essay',this)">Có bài luận</button>
+        <button class="sn-toggle-btn" data-key="conduct" onclick="toggleBool('conduct',this)">Hạnh kiểm tốt</button>
+      </div>
+      <button class="sn-reset-btn" onclick="resetStudent()">Reset dữ liệu thử</button>
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <div class="sn-tabs">
+    <div class="sn-tab-list" id="tabList">
+      <button class="sn-tab-btn active" onclick="switchTab('cntt')" data-tab="cntt">💻 Công nghệ thông tin</button>
+      <button class="sn-tab-btn" onclick="switchTab('yte')" data-tab="yte">🩺 Y tế</button>
+      <button class="sn-tab-btn" onclick="switchTab('tt')" data-tab="tt">📣 Truyền thông</button>
+      <button class="sn-tab-btn" onclick="switchTab('tc')" data-tab="tc">💰 Tài chính</button>
+      <button class="sn-tab-btn" onclick="switchTab('sp')" data-tab="sp">📘 Sư phạm</button>
+    </div>
+
+    <!-- TAB: CNTT -->
+    <div class="sn-tab-panel active" id="panel-cntt">
+      <div class="sn-sector-header" style="background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(6,182,212,.12))">
+        <div class="sn-sector-title">💻 Ngành Công nghệ thông tin</div>
+        <p class="sn-sector-sub">Danh sách trường, phương thức học bổng và công cụ đối chiếu điều kiện.</p>
+      </div>
+      <div class="sn-uni-grid" id="grid-cntt"></div>
+    </div>
+
+    <!-- TAB: YTE -->
+    <div class="sn-tab-panel" id="panel-yte">
+      <div class="sn-sector-header" style="background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(34,197,94,.12))">
+        <div class="sn-sector-title">🩺 Ngành Y tế</div>
+        <p class="sn-sector-sub">Danh sách trường, phương thức học bổng và công cụ đối chiếu điều kiện.</p>
+      </div>
+      <div class="sn-uni-grid" id="grid-yte"></div>
+    </div>
+
+    <!-- TAB: TT -->
+    <div class="sn-tab-panel" id="panel-tt">
+      <div class="sn-sector-header" style="background:linear-gradient(135deg,rgba(217,70,239,.12),rgba(236,72,153,.12))">
+        <div class="sn-sector-title">📣 Ngành Truyền thông</div>
+        <p class="sn-sector-sub">Danh sách trường, phương thức học bổng và công cụ đối chiếu điều kiện.</p>
+      </div>
+      <div class="sn-uni-grid" id="grid-tt"></div>
+    </div>
+
+    <!-- TAB: TC -->
+    <div class="sn-tab-panel" id="panel-tc">
+      <div class="sn-sector-header" style="background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(234,179,8,.12))">
+        <div class="sn-sector-title">💰 Ngành Tài chính</div>
+        <p class="sn-sector-sub">Danh sách trường, phương thức học bổng và công cụ đối chiếu điều kiện.</p>
+      </div>
+      <div class="sn-uni-grid" id="grid-tc"></div>
+    </div>
+
+    <!-- TAB: SP -->
+    <div class="sn-tab-panel" id="panel-sp">
+      <div class="sn-sector-header" style="background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(99,102,241,.12))">
+        <div class="sn-sector-title">📘 Ngành Sư phạm</div>
+        <p class="sn-sector-sub">Danh sách trường, phương thức học bổng và công cụ đối chiếu điều kiện.</p>
+      </div>
+      <div class="sn-uni-grid" id="grid-sp"></div>
+    </div>
+  </div>
+
+  <!-- UPGRADE -->
+  <div class="sn-upgrade">
+    <h3>Gợi ý nâng cấp tiếp theo</h3>
+    <ul>
+      <li>Kết nối dữ liệu thật bằng file JSON / Google Sheet để cập nhật điểm chuẩn và deadline từng năm.</li>
+      <li>Thêm cột "Link học bổng chính thức" cho từng trường.</li>
+      <li>Thêm mục FAQ: hồ sơ cần chuẩn bị, timeline nộp, cách viết bài luận.</li>
+      <li>Xuất PDF tư vấn cá nhân từ dữ liệu học sinh đã nhập.</li>
+    </ul>
+  </div>
+</main>
+
+<script>
+/* ─────────── SVG icons ─────────── */
+const ICON_CHECK = `<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#059669;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+const ICON_X = `<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#f43f5e;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
+const ICON_CHECK_BOOL = `<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#059669;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+const ICON_X_BOOL = `<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#94a3b8;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
+const ICON_SCHOOL = `<svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`;
+const ICON_AWARD = `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>`;
+
+/* ─────────── Data ─────────── */
+const scholarshipData = {
+  cntt: [
+    {
+      name:"Đại học Bách khoa - ĐHQG TP.HCM", short:"HCMUT", city:"TP.HCM",
+      scholarshipMethods:["Học bổng thu hút nhân tài / thành tích cao (xét theo hồ sơ)","Học bổng khuyến khích học tập theo kết quả học tập tại trường","Một số chương trình có học bổng riêng theo từng khoa/chương trình"],
+      admissionMethods:["THPT","ĐGNL","Xét tuyển khác theo đề án năm"],
+      requirements:[
+        {id:"gpa",label:"Điểm học bạ lớp 12 (GPA)",type:"number",min:8.5,note:"Mốc tham khảo"},
+        {id:"thpt",label:"Điểm thi THPT (tổ hợp)",type:"number",min:24,note:"Mốc tham khảo"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:800,note:"Mốc tham khảo"},
+        {id:"award",label:"Có giải HSG / thành tích nổi bật",type:"boolean"}
+      ],
+      tuitionRange:"Cập nhật theo chương trình",
+      note:"Nên kiểm tra mục học bổng/tài chính của từng chương trình (chuẩn, tiên tiến, OISP...)."
+    },
+    {
+      name:"Đại học Công nghệ Thông tin - ĐHQG TP.HCM", short:"UIT", city:"TP.HCM",
+      scholarshipMethods:["Học bổng khuyến khích học tập theo kết quả học tập","Học bổng tài năng / thành tích học thuật","Học bổng doanh nghiệp, tài trợ"],
+      admissionMethods:["THPT","ĐGNL","Ưu tiên/xét tuyển theo đề án"],
+      requirements:[
+        {id:"gpa",label:"Điểm học bạ lớp 12 (GPA)",type:"number",min:8.2,note:"Mốc tham khảo"},
+        {id:"thpt",label:"Điểm thi THPT (tổ hợp)",type:"number",min:23.5,note:"Mốc tham khảo"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:780,note:"Mốc tham khảo"},
+        {id:"award",label:"Có giải HSG / nghiên cứu / olympic",type:"boolean"}
+      ],
+      tuitionRange:"Theo chương trình đào tạo",
+      note:"Một số học bổng xét theo thành tích sau khi nhập học."
+    },
+    {
+      name:"Đại học FPT", short:"FPTU", city:"TP.HCM/Cần Thơ/...",
+      scholarshipMethods:["Học bổng toàn phần / bán phần (xét hồ sơ, thành tích, điểm thi)","Học bổng tài năng / Global Expert (tùy năm)","Học bổng theo kỳ thi học bổng riêng"],
+      admissionMethods:["Xét học bạ","THPT","ĐGNL","Thi học bổng / phỏng vấn (tùy đợt)"],
+      requirements:[
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.5,note:"Mốc tham khảo"},
+        {id:"thpt",label:"Điểm THPT",type:"number",min:22,note:"Mốc tham khảo"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:700,note:"Mốc tham khảo"},
+        {id:"english",label:"IELTS / tiếng Anh tốt",type:"boolean"},
+        {id:"award",label:"Có giải cấp tỉnh/quốc gia",type:"boolean"}
+      ],
+      tuitionRange:"Theo campus/chương trình",
+      note:"Điều kiện học bổng thay đổi theo đợt tuyển sinh."
+    }
+  ],
+  yte: [
+    {
+      name:"Đại học Y Dược TP.HCM", short:"UMP", city:"TP.HCM",
+      scholarshipMethods:["Học bổng khuyến khích học tập theo học kỳ/năm","Học bổng cho sinh viên thành tích cao","Học bổng hỗ trợ từ quỹ/trợ cấp"],
+      admissionMethods:["THPT","Phương thức theo đề án năm"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT (tổ hợp B00)",type:"number",min:25,note:"Mốc tham khảo cao"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.8,note:"Mốc tham khảo"},
+        {id:"conduct",label:"Hạnh kiểm tốt",type:"boolean"}
+      ],
+      tuitionRange:"Theo ngành/chương trình",
+      note:"Ngành Y thường có mức cạnh tranh rất cao."
+    },
+    {
+      name:"Đại học Y khoa Phạm Ngọc Thạch", short:"PNTU", city:"TP.HCM",
+      scholarshipMethods:["Học bổng khuyến khích học tập","Học bổng tân sinh viên (tùy năm)","Quỹ hỗ trợ sinh viên"],
+      admissionMethods:["THPT","Theo đề án tuyển sinh"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT (B00)",type:"number",min:24.5,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.5,note:"Mốc tham khảo"},
+        {id:"conduct",label:"Hạnh kiểm tốt",type:"boolean"}
+      ],
+      tuitionRange:"Theo chính sách từng năm",
+      note:"Theo dõi thông báo học bổng đầu năm học."
+    },
+    {
+      name:"Đại học Y Dược Cần Thơ", short:"CTUMP", city:"Cần Thơ",
+      scholarshipMethods:["Học bổng theo thành tích học tập","Hỗ trợ theo hoàn cảnh, quỹ sinh viên","Học bổng khuyến khích học kỳ"],
+      admissionMethods:["THPT","Theo đề án tuyển sinh"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT (B00)",type:"number",min:23.5,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.0,note:"Mốc tham khảo"},
+        {id:"conduct",label:"Hạnh kiểm tốt",type:"boolean"}
+      ],
+      tuitionRange:"Theo ngành/chương trình",
+      note:"Một số học bổng công bố theo từng đợt."
+    }
+  ],
+  tt: [
+    {
+      name:"Đại học KHXH & NV - ĐHQG TP.HCM", short:"USSH", city:"TP.HCM",
+      scholarshipMethods:["Học bổng khuyến khích học tập","Học bổng tài trợ doanh nghiệp / cựu sinh viên","Học bổng theo thành tích đầu vào (tùy khoa/chương trình)"],
+      admissionMethods:["THPT","ĐGNL","Ưu tiên/xét tuyển theo đề án"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT (tổ hợp phù hợp)",type:"number",min:22,note:"Mốc tham khảo"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:700,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.0,note:"Mốc tham khảo"},
+        {id:"portfolio",label:"Có hoạt động/portfolio truyền thông",type:"boolean"}
+      ],
+      tuitionRange:"Theo chương trình chuẩn/chất lượng cao",
+      note:"Ngành truyền thông có thể ưu tiên hồ sơ hoạt động nổi bật."
+    },
+    {
+      name:"RMIT University Vietnam", short:"RMIT", city:"TP.HCM / Hà Nội",
+      scholarshipMethods:["Opportunity Scholarship","Academic Merit / Achievement Scholarships","Scholarships có hồ sơ riêng và deadline cụ thể"],
+      admissionMethods:["Xét hồ sơ học lực + tiếng Anh","Phỏng vấn / bài luận (tùy học bổng)"],
+      requirements:[
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.5,note:"Mốc tham khảo"},
+        {id:"ielts",label:"IELTS",type:"number",min:6.5,note:"Mốc tham khảo"},
+        {id:"essay",label:"Có bài luận cá nhân",type:"boolean"},
+        {id:"activities",label:"Hoạt động ngoại khóa nổi bật",type:"boolean"}
+      ],
+      tuitionRange:"Học phí cao, học bổng cạnh tranh",
+      note:"Nên chuẩn bị hồ sơ sớm vì có deadline."
+    },
+    {
+      name:"Đại học Văn Lang", short:"VLU", city:"TP.HCM",
+      scholarshipMethods:["Học bổng tuyển sinh theo điểm đầu vào","Học bổng khuyến khích học tập","Học bổng tài năng / hoạt động"],
+      admissionMethods:["THPT","Học bạ","ĐGNL","Phương thức khác theo đề án"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:20,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:7.5,note:"Mốc tham khảo"},
+        {id:"portfolio",label:"Có portfolio truyền thông/thiết kế",type:"boolean"}
+      ],
+      tuitionRange:"Theo ngành/chương trình",
+      note:"Nhiều mức học bổng theo từng mốc điểm."
+    }
+  ],
+  tc: [
+    {
+      name:"Đại học Kinh tế TP.HCM", short:"UEH", city:"TP.HCM",
+      scholarshipMethods:["Học bổng tân sinh viên theo thành tích đầu vào","Học bổng khuyến khích học tập","Học bổng doanh nghiệp"],
+      admissionMethods:["THPT","ĐGNL","Phương thức riêng theo đề án"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:24,note:"Mốc tham khảo"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:850,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:8.2,note:"Mốc tham khảo"},
+        {id:"english",label:"Tiếng Anh tốt / chứng chỉ",type:"boolean"}
+      ],
+      tuitionRange:"Theo chương trình",
+      note:"Điểm và học bổng thay đổi theo đề án từng năm."
+    },
+    {
+      name:"Đại học Ngoại thương - Cơ sở II TP.HCM", short:"FTU2", city:"TP.HCM",
+      scholarshipMethods:["Học bổng đầu vào / thành tích cao","Học bổng chương trình quốc tế (ví dụ GENIE, tùy điều kiện)","Học bổng nghiên cứu, ngoại khóa"],
+      admissionMethods:["THPT","ĐGNL/đánh giá khác","Xét chứng chỉ quốc tế (tùy năm)"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:25,note:"Mốc tham khảo cao"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:900,note:"Mốc tham khảo"},
+        {id:"ielts",label:"IELTS",type:"number",min:6.5,note:"Lợi thế"},
+        {id:"activities",label:"Hoạt động ngoại khóa/leadership",type:"boolean"}
+      ],
+      tuitionRange:"Theo chương trình chuẩn/quốc tế",
+      note:"Nên xem kỹ đề án tuyển sinh và học bổng chương trình cụ thể."
+    },
+    {
+      name:"Đại học Ngân hàng TP.HCM", short:"HUB", city:"TP.HCM",
+      scholarshipMethods:["Học bổng tuyển sinh đầu vào","Học bổng khuyến khích học tập","Học bổng tài trợ từ ngân hàng/doanh nghiệp"],
+      admissionMethods:["THPT","ĐGNL","Học bạ / phương thức khác theo đề án"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:22,note:"Mốc tham khảo"},
+        {id:"dgnl",label:"Điểm ĐGNL",type:"number",min:750,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:7.8,note:"Mốc tham khảo"},
+        {id:"english",label:"Có chứng chỉ tiếng Anh",type:"boolean"}
+      ],
+      tuitionRange:"Theo chương trình",
+      note:"Có thể có nhiều đợt xét học bổng tân sinh viên."
+    }
+  ],
+  sp: [
+    {
+      name:"Đại học Sư phạm TP.HCM", short:"HCMUE", city:"TP.HCM",
+      scholarshipMethods:["Miễn/giảm học phí theo chính sách ngành sư phạm","Học bổng khuyến khích học tập","Học bổng hỗ trợ sinh viên sư phạm"],
+      admissionMethods:["THPT","Phương thức theo đề án năm"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:20,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:7.5,note:"Mốc tham khảo"},
+        {id:"conduct",label:"Hạnh kiểm tốt",type:"boolean"},
+        {id:"commitment",label:"Sẵn sàng cam kết theo chính sách sư phạm",type:"boolean"}
+      ],
+      tuitionRange:"Thường có chính sách hỗ trợ học phí sư phạm",
+      note:"Cần đọc kỹ chính sách hỗ trợ và nghĩa vụ sau tốt nghiệp."
+    },
+    {
+      name:"Đại học Cần Thơ", short:"CTU", city:"Cần Thơ",
+      scholarshipMethods:["Học bổng tân sinh viên / thành tích đầu vào","Học bổng khuyến khích học tập","Chính sách hỗ trợ cho một số ngành sư phạm"],
+      admissionMethods:["THPT","Học bạ","Phương thức khác theo đề án"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:19,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:7.2,note:"Mốc tham khảo"},
+        {id:"conduct",label:"Hạnh kiểm tốt",type:"boolean"}
+      ],
+      tuitionRange:"Theo ngành/chính sách",
+      note:"Rất phù hợp để thêm phần tư vấn cho học sinh miền Tây."
+    },
+    {
+      name:"Đại học Đồng Tháp", short:"DThU", city:"Đồng Tháp",
+      scholarshipMethods:["Học bổng khuyến khích học tập","Hỗ trợ sinh viên sư phạm theo chính sách","Quỹ hỗ trợ sinh viên"],
+      admissionMethods:["THPT","Học bạ","Theo đề án tuyển sinh"],
+      requirements:[
+        {id:"thpt",label:"Điểm THPT",type:"number",min:18,note:"Mốc tham khảo"},
+        {id:"gpa",label:"GPA học bạ",type:"number",min:7.0,note:"Mốc tham khảo"},
+        {id:"conduct",label:"Hạnh kiểm tốt",type:"boolean"}
+      ],
+      tuitionRange:"Theo ngành/chính sách sư phạm",
+      note:"Có thể bổ sung mục cơ hội việc làm địa phương."
+    }
+  ]
+};
+
+/* ─────────── Student state ─────────── */
+let student = {
+  gpa:"", thpt:"", dgnl:"", ielts:"",
+  award:false, english:false, conduct:false,
+  activities:false, essay:false, portfolio:false, commitment:false
+};
+
+/* ─────────── Tab logic ─────────── */
+let currentTab = "cntt";
+let currentSearch = "";
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".sn-tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".sn-tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("panel-" + tab).classList.add("active");
+  document.querySelector(`.sn-tab-btn[data-tab="${tab}"]`).classList.add("active");
+  document.getElementById("sectorSelect").value = tab;
+  renderGrid(tab);
+}
+
+function onSearch(val) {
+  currentSearch = val.toLowerCase();
+  renderGrid(currentTab);
+}
+
+/* ─────────── Render a grid ─────────── */
+function renderGrid(tab) {
+  const grid = document.getElementById("grid-" + tab);
+  const unis = scholarshipData[tab].filter(u =>
+    (u.name + " " + u.short).toLowerCase().includes(currentSearch)
+  );
+  if (unis.length === 0) {
+    grid.innerHTML = `<div class="sn-empty" style="grid-column:1/-1">Không tìm thấy trường phù hợp với từ khóa hiện tại.</div>`;
+    return;
+  }
+  grid.innerHTML = unis.map(u => buildCard(u)).join("");
+}
+
+function buildCard(uni) {
+  const { met, total, percent, details } = evaluate(uni.requirements);
+
+  const scholarHtml = uni.scholarshipMethods.map(m => `<li>${m}</li>`).join("");
+  const admitHtml = uni.admissionMethods.map(m => `<span class="sn-badge-ghost">${m}</span>`).join("");
+
+  const reqHtml = uni.requirements.map(req => {
+    if (req.type === "number") {
+      return `<div class="sn-req-number">
+        <label>${req.label}</label>
+        <input class="sn-input sn-input-plain" type="number" data-uni="${uni.short}" data-id="${req.id}"
+          placeholder="Nhập (mốc: ${req.min})" value="${student[req.id]}"
+          oninput="updateStudentField('${req.id}', this.value)" />
+        <p class="sn-req-note">${req.note}</p>
+      </div>`;
+    }
+    const active = student[req.id] ? " active" : "";
+    const icon = student[req.id] ? ICON_CHECK_BOOL : ICON_X_BOOL;
+    return `<button class="sn-bool-btn${active}" onclick="toggleStudentBool('${req.id}')">
+      <span>${req.label}</span>${icon}
+    </button>`;
+  }).join("");
+
+  const detailHtml = details.map(d => `
+    <div class="sn-result-item ${d.ok ? "ok" : "fail"}">
+      ${d.ok ? ICON_CHECK : ICON_X}
+      <span>${d.label}</span>
+    </div>`).join("");
+
+  return `<div class="sn-card">
+    <div class="sn-card-header">
+      <div class="sn-card-header-row">
+        <div>
+          <div class="sn-card-title">${uni.name}</div>
+          <div class="sn-badges">
+            <span class="sn-badge-sec">${uni.short}</span>
+            <span class="sn-badge-out">${uni.city}</span>
+          </div>
+        </div>
+        ${ICON_SCHOOL}
+      </div>
+    </div>
+    <div class="sn-card-body">
+      <div>
+        <div class="sn-section-title">${ICON_AWARD} Phương thức học bổng</div>
+        <ul class="sn-list">${scholarHtml}</ul>
+      </div>
+      <div>
+        <div class="sn-section-title">Phương thức xét tuyển / nộp hồ sơ</div>
+        <div class="sn-badges">${admitHtml}</div>
+      </div>
+      <div class="sn-elig-box">
+        <div class="sn-elig-row">
+          <span class="sn-elig-label">Kiểm tra thử độ phù hợp</span>
+          <span class="sn-elig-count">${met}/${total} tiêu chí</span>
+        </div>
+        <div class="sn-progress-track"><div class="sn-progress-fill" style="width:${percent}%"></div></div>
+        <p class="sn-elig-hint">* Đây là đánh giá tham khảo để học sinh tự đối chiếu, không thay thế điều kiện chính thức.</p>
+        <div class="sn-req-grid">${reqHtml}</div>
+        <div class="sn-result-grid">${detailHtml}</div>
+      </div>
+      <div class="sn-note-box">
+        <p><strong>Ghi chú:</strong> ${uni.note}</p>
+        <p><strong>Học phí:</strong> ${uni.tuitionRange}</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ─────────── Evaluate ─────────── */
+function evaluate(requirements) {
+  let met = 0;
+  const details = requirements.map(req => {
+    if (req.type === "number") {
+      const val = Number(student[req.id] || 0);
+      const ok = val >= req.min;
+      if (ok) met++;
+      return { ...req, ok };
+    }
+    const ok = Boolean(student[req.id]);
+    if (ok) met++;
+    return { ...req, ok };
+  });
+  const percent = requirements.length ? Math.round(met / requirements.length * 100) : 0;
+  return { met, total: requirements.length, percent, details };
+}
+
+/* ─────────── Student updates ─────────── */
+function updateStudentField(id, val) {
+  student[id] = val;
+  // Update all other number inputs with same id
+  document.querySelectorAll(`input[data-id="${id}"]`).forEach(el => { el.value = val; });
+  // Also sync profile inputs
+  const profileInput = document.getElementById("s_" + id);
+  if (profileInput) profileInput.value = val;
+  renderGrid(currentTab);
+}
+
+function updateAll() {
+  student.gpa = document.getElementById("s_gpa").value;
+  student.thpt = document.getElementById("s_thpt").value;
+  student.dgnl = document.getElementById("s_dgnl").value;
+  student.ielts = document.getElementById("s_ielts").value;
+  renderGrid(currentTab);
+}
+
+function toggleBool(key, btn) {
+  student[key] = !student[key];
+  btn.classList.toggle("active", student[key]);
+  renderGrid(currentTab);
+}
+
+function toggleStudentBool(key) {
+  student[key] = !student[key];
+  // Sync profile toggle buttons
+  document.querySelectorAll(`.sn-toggle-btn[data-key="${key}"]`).forEach(b => {
+    b.classList.toggle("active", student[key]);
+  });
+  renderGrid(currentTab);
+}
+
+function resetStudent() {
+  student = { gpa:"", thpt:"", dgnl:"", ielts:"", award:false, english:false, conduct:false, activities:false, essay:false, portfolio:false, commitment:false };
+  ["gpa","thpt","dgnl","ielts"].forEach(k => { document.getElementById("s_"+k).value = ""; });
+  document.querySelectorAll(".sn-toggle-btn").forEach(b => b.classList.remove("active"));
+  renderGrid(currentTab);
+}
+
+/* ─────────── Init ─────────── */
+Object.keys(scholarshipData).forEach(tab => renderGrid(tab));
+</script>
+</body>
+</html>
